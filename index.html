@@ -19,19 +19,20 @@
       background-image: radial-gradient(circle at top center, #112a1c 0%, #090d10 65%);
     }
     .neon-border {
-      box-shadow: 0 0 15px rgba(57, 255, 20, 0.25);
+      box-shadow: 0 0 12px rgba(57, 255, 20, 0.2);
       border: 1px solid rgba(57, 255, 20, 0.4);
     }
     .neon-text {
-      text-shadow: 0 0 10px rgba(57, 255, 20, 0.6);
+      text-shadow: 0 0 8px rgba(57, 255, 20, 0.5);
     }
     @keyframes marquee {
-      0% { transform: translateX(100%); }
-      100% { transform: translateX(-100%); }
+      0% { transform: translate3d(100%, 0, 0); }
+      100% { transform: translate3d(-100%, 0, 0); }
     }
     .animate-marquee {
       display: inline-block;
       white-space: nowrap;
+      will-change: transform;
       animation: marquee 18s linear infinite;
     }
     #dino-glitter-canvas {
@@ -128,7 +129,7 @@
 
     <!-- MỤC 2 (DƯỚI): REROLL -->
     <section class="mt-7 sm:mt-9">
-      <div class="flex items-center justify-between gap-2 sm:gap-3 mb-4 sm:mb-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-3 mb-4 sm:mb-5">
         <div class="flex items-center gap-2.5">
           <span class="w-1.5 h-5 sm:h-6 bg-lime-400 rounded-full"></span>
           <h2 class="text-lg sm:text-xl font-extrabold text-white">Reroll</h2>
@@ -140,7 +141,7 @@
   </main>
 
   <!-- MODAL BÊN TRONG DANH SÁCH SẢN PHẨM -->
-  <div id="roll100-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-2.5 sm:p-4">
+  <div id="roll100-modal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-2.5 sm:p-4">
     <div class="bg-[#111920] border border-lime-500/40 rounded-2xl max-w-5xl w-full p-4 sm:p-6 space-y-3.5 sm:space-y-4 max-h-[92dvh] flex flex-col">
 
       <div class="flex justify-between items-start sm:items-center gap-2 border-b border-slate-800 pb-3">
@@ -167,7 +168,7 @@
 
   <!-- MODAL PHÓNG TO ẢNH SHOP ACC -->
   <div id="image-lightbox-modal" onclick="handleLightboxBackdropClick(event)"
-    class="fixed inset-0 bg-black/90 backdrop-blur-md z-[70] hidden items-center justify-center p-3 sm:p-4">
+    class="fixed inset-0 bg-black/90 z-[70] hidden items-center justify-center p-3 sm:p-4">
     <div class="bg-[#111920] border border-lime-400/50 rounded-2xl max-w-4xl w-full p-3.5 sm:p-5 space-y-3 shadow-2xl max-h-[92dvh] flex flex-col">
       <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
         <div class="flex items-center gap-2 min-w-0">
@@ -188,7 +189,7 @@
   </div>
 
   <!-- MODAL THÊM / SỬA SẢN PHẨM -->
-  <div id="product-form-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[60] hidden items-center justify-center p-3 sm:p-4">
+  <div id="product-form-modal" class="fixed inset-0 bg-black/80 z-[60] hidden items-center justify-center p-3 sm:p-4">
     <div class="bg-[#111920] border border-lime-500/50 rounded-2xl max-w-md w-full p-4 sm:p-6 space-y-3.5 sm:space-y-4 max-h-[92dvh] overflow-y-auto">
       <div class="flex justify-between items-center">
         <div>
@@ -339,7 +340,7 @@
   </div>
 
   <!-- MODAL XEM THÔNG TIN ACC -->
-  <div id="acc-detail-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[60] hidden items-center justify-center p-3 sm:p-4">
+  <div id="acc-detail-modal" class="fixed inset-0 bg-black/80 z-[60] hidden items-center justify-center p-3 sm:p-4">
     <div class="bg-[#111920] border border-lime-500/50 rounded-2xl max-w-md w-full p-4 sm:p-6 space-y-4 max-h-[92dvh] overflow-y-auto">
       <div class="flex justify-between items-center border-b border-slate-800 pb-3">
         <div class="min-w-0">
@@ -400,7 +401,7 @@
   </div>
 
   <!-- MODAL ĐĂNG NHẬP / ĐĂNG KÝ -->
-  <div id="auth-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-4">
+  <div id="auth-modal" class="fixed inset-0 bg-black/75 z-50 hidden items-center justify-center p-3 sm:p-4">
     <div class="bg-[#111920] border border-lime-500/40 rounded-2xl max-w-md w-full p-4 sm:p-6 space-y-4 sm:space-y-5 max-h-[92dvh] overflow-y-auto">
       <div class="flex justify-between items-center gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -483,7 +484,7 @@
   </div>
 
   <!-- MODAL NẠP TIỀN CHUYỂN KHOẢN NGÂN HÀNG -->
-  <div id="deposit-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-2.5 sm:p-4">
+  <div id="deposit-modal" class="fixed inset-0 bg-black/80 z-50 hidden items-center justify-center p-2.5 sm:p-4">
     <div class="bg-[#111920] border border-lime-500/40 rounded-2xl max-w-2xl w-full p-4 sm:p-6 space-y-4 max-h-[92dvh] overflow-y-auto">
       <div class="flex justify-between items-center border-b border-slate-800 pb-3">
         <h3 class="text-base sm:text-xl font-extrabold text-lime-400">
@@ -581,7 +582,7 @@
   </div>
 
   <!-- MODAL LỊCH SỬ MUA -->
-  <div id="history-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-4">
+  <div id="history-modal" class="fixed inset-0 bg-black/75 z-50 hidden items-center justify-center p-3 sm:p-4">
     <div class="bg-[#111920] border border-lime-500/40 rounded-2xl max-w-lg w-full p-4 sm:p-6 space-y-4 max-h-[88dvh] flex flex-col">
       <div class="flex justify-between items-center">
         <h3 class="text-base sm:text-lg font-bold text-lime-400"><i class="fa-solid fa-clock-rotate-left mr-1.5"></i> Lịch Sử Mua</h3>
@@ -596,63 +597,42 @@
     </div>
   </div>
 
-  <!-- SCRIPT HIỆU ỨNG KIM TUYẾN -->
+  <!-- SCRIPT HIỆU ỨNG KIM TUYẾN (TỐI ƯU HIỆU NĂNG) -->
   <script>
     (() => {
       const canvas = document.getElementById("dino-glitter-canvas");
       if (!canvas) return;
-      const ctx = canvas.getContext("2d");
+      const ctx = canvas.getContext("2d", { alpha: true });
 
       let width = 0;
       let height = 0;
-      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let dpr = 1;
       let particles = [];
+      let rafId = null;
+      let isPaused = false;
 
-      const PARTICLE_COUNT = 135;
+      const isMobile = window.innerWidth < 768;
+      const PARTICLE_COUNT = isMobile ? 42 : 68;
 
       function createParticle(randomY = true) {
-        const layer = Math.random();
-        let radius, speedY, speedX, baseAlpha, blur;
-
-        if (layer < 0.55) {
-          radius = 0.6 + Math.random() * 1.1;
-          speedY = 0.25 + Math.random() * 0.45;
-          speedX = -0.15 + Math.random() * 0.3;
-          baseAlpha = 0.25 + Math.random() * 0.45;
-          blur = 0;
-        } else if (layer < 0.88) {
-          radius = 1.2 + Math.random() * 1.5;
-          speedY = 0.5 + Math.random() * 0.75;
-          speedX = -0.25 + Math.random() * 0.5;
-          baseAlpha = 0.45 + Math.random() * 0.45;
-          blur = 1.5;
-        } else {
-          radius = 2.2 + Math.random() * 2.2;
-          speedY = 0.85 + Math.random() * 1.0;
-          speedX = -0.35 + Math.random() * 0.7;
-          baseAlpha = 0.35 + Math.random() * 0.4;
-          blur = 4;
-        }
-
         return {
           x: Math.random() * width,
-          y: randomY ? Math.random() * height : -12 - Math.random() * 40,
-          radius,
-          speedY,
-          speedX,
-          baseAlpha,
-          blur,
+          y: randomY ? Math.random() * height : -10 - Math.random() * 30,
+          radius: 0.7 + Math.random() * 1.6,
+          speedY: 0.3 + Math.random() * 0.65,
+          speedX: -0.18 + Math.random() * 0.36,
+          baseAlpha: 0.25 + Math.random() * 0.45,
           twinklePhase: Math.random() * Math.PI * 2,
-          twinkleSpeed: 0.02 + Math.random() * 0.04,
+          twinkleSpeed: 0.025 + Math.random() * 0.03,
           swayPhase: Math.random() * Math.PI * 2,
-          swaySpeed: 0.008 + Math.random() * 0.015
+          swaySpeed: 0.01 + Math.random() * 0.012
         };
       }
 
       function resize() {
         width = window.innerWidth;
         height = window.innerHeight;
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         canvas.width = Math.floor(width * dpr);
         canvas.height = Math.floor(height * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -663,6 +643,11 @@
       }
 
       function draw() {
+        if (isPaused) {
+          rafId = null;
+          return;
+        }
+
         ctx.clearRect(0, 0, width, height);
 
         for (let i = 0; i < particles.length; i++) {
@@ -670,36 +655,38 @@
           p.twinklePhase += p.twinkleSpeed;
           p.swayPhase += p.swaySpeed;
 
-          p.x += p.speedX + Math.sin(p.swayPhase) * 0.25;
+          p.x += p.speedX + Math.sin(p.swayPhase) * 0.2;
           p.y += p.speedY;
 
-          if (p.y > height + 16) {
+          if (p.y > height + 14) {
             particles[i] = createParticle(false);
             continue;
           }
-          if (p.x < -16) p.x = width + 16;
-          if (p.x > width + 16) p.x = -16;
+          if (p.x < -14) p.x = width + 14;
+          if (p.x > width + 14) p.x = -14;
 
           const twinkle = 0.55 + 0.45 * Math.sin(p.twinklePhase);
           const alpha = Math.max(0.05, Math.min(1, p.baseAlpha * twinkle));
 
-          ctx.save();
-          if (p.blur > 0) {
-            ctx.filter = `blur(${p.blur}px)`;
-          }
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
+          ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(2)})`;
           ctx.fill();
-          ctx.restore();
         }
 
-        requestAnimationFrame(draw);
+        rafId = requestAnimationFrame(draw);
       }
 
-      window.addEventListener("resize", resize);
+      document.addEventListener("visibilitychange", () => {
+        isPaused = document.hidden;
+        if (!isPaused && !rafId) {
+          rafId = requestAnimationFrame(draw);
+        }
+      });
+
+      window.addEventListener("resize", resize, { passive: true });
       resize();
-      draw();
+      rafId = requestAnimationFrame(draw);
     })();
   </script>
 

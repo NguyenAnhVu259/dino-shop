@@ -1,8 +1,8 @@
 const ADMIN_ACCOUNTS = ["admin", "shopdino"];
 
-const ICON_PRIMO = `src="images/primogem.jpg" class="w-5 h-5 object-contain rounded-full mix-blend-lighten shrink-0"`;
-const ICON_PINK = `src="images/pink-fate.jpg" class="w-5 h-5 object-contain rounded-full mix-blend-lighten shrink-0"`;
-const ICON_BLUE = `src="images/blue-fate.jpg" class="w-5 h-5 object-contain rounded-full mix-blend-lighten shrink-0"`;
+const ICON_PRIMO = `src="images/primogem.jpg" class="w-5 h-5 object-contain rounded-full mix-blend-lighten shrink-0" loading="lazy" decoding="async"`;
+const ICON_PINK = `src="images/pink-fate.jpg" class="w-5 h-5 object-contain rounded-full mix-blend-lighten shrink-0" loading="lazy" decoding="async"`;
+const ICON_BLUE = `src="images/blue-fate.jpg" class="w-5 h-5 object-contain rounded-full mix-blend-lighten shrink-0" loading="lazy" decoding="async"`;
 
 const BANK_CONFIG = {
   bankId: "ICB",
@@ -109,6 +109,11 @@ function formatNumber(num) {
   return Number(num).toLocaleString("vi-VN");
 }
 
+function isModalOpen(id) {
+  const el = document.getElementById(id);
+  return el && !el.classList.contains("hidden");
+}
+
 function renderAuthArea() {
   const authArea = document.getElementById("auth-area");
   const roleBadge = isAdminUser()
@@ -172,7 +177,7 @@ function renderGameCardsForCategory(containerId, categoryName) {
       <div onclick="openGameModal('${categoryName}', '${game.name}')"
            class="bg-[#121a21] hover:bg-[#17232d] border-2 border-lime-400/70 hover:border-lime-400 rounded-2xl p-4 sm:p-6 flex items-center justify-between gap-3 sm:gap-4 cursor-pointer transition group shadow-lg">
         <div class="flex items-center gap-3 sm:gap-4 min-w-0">
-          <img src="${game.logo}" alt="${game.name}" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-cover border border-lime-400/50 group-hover:scale-105 transition shrink-0" />
+          <img src="${game.logo}" alt="${game.name}" loading="lazy" decoding="async" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-cover border border-lime-400/50 group-hover:scale-105 transition shrink-0" />
           <div class="min-w-0">
             <p class="text-lg sm:text-2xl font-black text-lime-400 neon-text tracking-wide truncate">${game.name}</p>
             <p class="text-xs text-lime-400 font-semibold mt-0.5">
@@ -253,8 +258,8 @@ function renderProducts(categoryName = activeCategory, gameName = activeGame) {
           ${isShopAcc ? `
             <div onclick="openImageLightbox('${item.id}')" title="Bấm để phóng to ảnh"
               class="relative rounded-xl overflow-hidden border border-slate-800 hover:border-lime-400/70 bg-slate-950 aspect-video cursor-zoom-in group">
-              <img src="${imgSrc}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
-              <span class="absolute bottom-2 right-2 bg-black/75 text-lime-300 border border-lime-400/40 text-[10px] font-bold px-2 py-0.5 rounded-md backdrop-blur-sm">
+              <img src="${imgSrc}" alt="${item.name}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition duration-200" />
+              <span class="absolute bottom-2 right-2 bg-black/75 text-lime-300 border border-lime-400/40 text-[10px] font-bold px-2 py-0.5 rounded-md">
                 <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> Phóng to
               </span>
             </div>
@@ -327,17 +332,23 @@ function updateUI() {
   renderAuthArea();
   renderGameCardsForCategory("shop-acc-games-grid", "Shop Acc");
   renderGameCardsForCategory("reroll-games-grid", "Reroll");
-  renderProducts(activeCategory, activeGame);
+  if (isModalOpen("roll100-modal")) {
+    renderProducts(activeCategory, activeGame);
+  }
   document.getElementById("order-count").innerText = orders.length;
-  localStorage.setItem("dino_100roll_products", JSON.stringify(products));
-  localStorage.setItem("dino_balance", balance);
-  localStorage.setItem("dino_orders", JSON.stringify(orders));
-  localStorage.setItem("dino_users", JSON.stringify(users));
-  localStorage.setItem("dino_current_user", currentUser);
-  if (rememberedUser) {
-    localStorage.setItem("dino_remembered_user", rememberedUser);
-  } else {
-    localStorage.removeItem("dino_remembered_user");
+  try {
+    localStorage.setItem("dino_100roll_products", JSON.stringify(products));
+    localStorage.setItem("dino_balance", balance);
+    localStorage.setItem("dino_orders", JSON.stringify(orders));
+    localStorage.setItem("dino_users", JSON.stringify(users));
+    localStorage.setItem("dino_current_user", currentUser);
+    if (rememberedUser) {
+      localStorage.setItem("dino_remembered_user", rememberedUser);
+    } else {
+      localStorage.removeItem("dino_remembered_user");
+    }
+  } catch (err) {
+    // Tránh treo giao diện nếu dung lượng localStorage đầy
   }
 }
 
@@ -388,14 +399,14 @@ function handleProductImageFile(e) {
   reader.onload = () => {
     const img = new Image();
     img.onload = () => {
-      const maxW = 900;
+      const maxW = 640;
       const scale = img.width > maxW ? maxW / img.width : 1;
       const canvas = document.createElement("canvas");
       canvas.width = Math.round(img.width * scale);
       canvas.height = Math.round(img.height * scale);
       const ctx = canvas.getContext("2d");
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      const compressed = canvas.toDataURL("image/jpeg", 0.82);
+      const compressed = canvas.toDataURL("image/jpeg", 0.72);
       currentFormImageData = compressed;
       document.getElementById("prod-image-url").value = file.name;
       document.getElementById("prod-image-preview").src = compressed;
