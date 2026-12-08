@@ -2,12 +2,16 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>DINO SHOP</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
     body {
       font-family: 'Be Vietnam Pro', sans-serif;
       background-color: #090d10;
@@ -40,189 +44,293 @@
     }
   </style>
 </head>
-<body class="min-h-screen relative overflow-x-hidden">
+<body class="min-h-screen relative">
 
   <!-- HIỆU ỨNG KIM TUYẾN RƠI LẤP LÁNH -->
   <canvas id="dino-glitter-canvas" aria-hidden="true"></canvas>
 
   <!-- THANH MENU TRÊN CÙNG -->
   <header class="sticky top-0 z-40 bg-[#0d1318]/90 backdrop-blur-md border-b border-lime-500/20">
-    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
-      <a href="#" class="flex items-center gap-3 shrink-0">
-        <img src="images/logo.png" alt="Dino Shop" class="h-10 w-10 rounded-xl object-cover border border-lime-400/50" />
-        <div>
-          <span class="text-lg md:text-xl font-extrabold tracking-wide text-lime-400 neon-text">DINO SHOP</span>
-          <p class="text-[11px] text-slate-400 -mt-1 hidden sm:block">Uy Tín - Nhanh Chóng - Chất lượng</p>
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 h-14 sm:h-16 flex items-center justify-between gap-2">
+      <a href="#" class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <img src="images/logo.png" alt="Dino Shop" class="h-8 w-8 sm:h-10 sm:w-10 rounded-xl object-cover border border-lime-400/50 shrink-0" />
+        <div class="min-w-0">
+          <span class="text-sm sm:text-xl font-extrabold tracking-wide text-lime-400 neon-text block truncate">DINO SHOP</span>
+          <p class="text-[11px] text-slate-400 -mt-0.5 hidden md:block truncate">Uy Tín - Nhanh Chóng - Chất lượng</p>
         </div>
       </a>
 
-      <div class="flex items-center gap-2 sm:gap-2.5">
-        <button onclick="openHistoryModal()" class="flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-700 transition cursor-pointer">
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <button onclick="openHistoryModal()" class="flex items-center gap-1 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs sm:text-sm px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl border border-slate-700 transition cursor-pointer">
           <i class="fa-solid fa-clock-rotate-left text-lime-400"></i>
-          <span class="hidden md:inline">Đã Mua</span>
-          <span id="order-count" class="bg-lime-500/20 text-lime-400 text-xs px-1.5 py-0.5 rounded-md font-bold">0</span>
+          <span class="hidden lg:inline">Đã Mua</span>
+          <span id="order-count" class="bg-lime-500/20 text-lime-400 text-[11px] sm:text-xs px-1.5 py-0.5 rounded-md font-bold">0</span>
         </button>
 
-        <button onclick="openDepositModal()" class="flex items-center gap-1.5 bg-lime-500 hover:bg-lime-400 text-slate-950 font-bold text-xs sm:text-sm px-3 py-2 rounded-xl transition cursor-pointer">
+        <button onclick="openDepositModal()" class="flex items-center gap-1 bg-lime-500 hover:bg-lime-400 text-slate-950 font-bold text-xs sm:text-sm px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl transition cursor-pointer">
           <i class="fa-solid fa-wallet"></i>
           <span>Nạp Tiền</span>
         </button>
 
-        <div id="auth-area" class="flex items-center gap-2"></div>
+        <div id="auth-area" class="flex items-center gap-1.5 sm:gap-2"></div>
       </div>
     </div>
   </header>
 
   <!-- NỘI DUNG CHÍNH -->
-  <main class="relative z-10 max-w-7xl mx-auto px-4 pt-6 pb-20">
+  <main class="relative z-10 max-w-7xl mx-auto px-3 sm:px-4 pt-4 sm:pt-6 pb-16 sm:pb-20">
     <!-- Banner -->
-    <div class="relative rounded-2xl overflow-hidden neon-border bg-gradient-to-r from-[#0e1f14] via-[#132e1c] to-[#0a1410] p-6 md:p-9 flex flex-col md:flex-row items-center justify-between gap-6">
-      <div class="z-10 max-w-xl space-y-3.5">
-        <span class="inline-block bg-lime-500/20 text-lime-400 border border-lime-400/40 text-xs font-bold px-3 py-1 rounded-full">
+    <div class="relative rounded-2xl overflow-hidden neon-border bg-gradient-to-r from-[#0e1f14] via-[#132e1c] to-[#0a1410] p-4 sm:p-6 md:p-9 flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6">
+      <div class="z-10 w-full md:max-w-xl space-y-2.5 sm:space-y-3.5 text-center md:text-left">
+        <span class="inline-block bg-lime-500/20 text-lime-400 border border-lime-400/40 text-[11px] sm:text-xs font-bold px-3 py-1 rounded-full">
           ⚡ DINO SHOP
         </span>
-        <h1 class="text-3xl md:text-5xl font-black text-white leading-tight">
+        <h1 class="text-2xl sm:text-4xl md:text-5xl font-black text-white leading-tight">
           DINO <span class="text-lime-400 neon-text">SHOP</span>
         </h1>
-        <p class="text-slate-300 text-sm md:text-base">
-          Bấm vào ô <strong class="text-lime-400">Genshin Impact</strong> bên dưới để xem danh sách sản phẩm và chỉnh sửa.
+        <p class="text-slate-300 text-xs sm:text-sm md:text-base">
+          Chọn tựa game dưới mục <strong class="text-lime-400">Shop Acc</strong> hoặc <strong class="text-lime-400">Reroll</strong> bên dưới để xem danh sách sản phẩm và chỉnh sửa.
         </p>
-        <div class="flex flex-wrap gap-3 pt-1">
-          <button onclick="openRoll100Modal()" class="bg-lime-500 hover:bg-lime-400 text-slate-950 font-extrabold px-6 py-2.5 rounded-xl transition cursor-pointer">
-            Genshin Impact
+        <div class="flex flex-wrap justify-center md:justify-start gap-2.5 sm:gap-3 pt-1">
+          <button onclick="openGameModal('Shop Acc', 'Genshin Impact')" class="bg-lime-500 hover:bg-lime-400 text-slate-950 font-extrabold text-xs sm:text-sm px-4 sm:px-6 py-2 sm:py-2.5 rounded-xl transition cursor-pointer">
+            Shop Acc
           </button>
-          <button onclick="openDepositModal()" class="bg-slate-800 hover:bg-slate-700 text-white font-semibold px-6 py-2.5 rounded-xl border border-slate-600 transition cursor-pointer">
+          <button onclick="openDepositModal()" class="bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs sm:text-sm px-4 sm:px-6 py-2 sm:py-2.5 rounded-xl border border-slate-600 transition cursor-pointer">
             Nạp Tiền Vào Ví
           </button>
         </div>
       </div>
 
-      <div class="z-10">
-        <img src="images/logo.png" alt="Dino Mascot" class="w-56 md:w-64 rounded-2xl shadow-2xl border-2 border-lime-400/40" />
+      <div class="z-10 shrink-0">
+        <img src="images/logo.png" alt="Dino Mascot" class="w-36 h-36 sm:w-52 sm:h-52 md:w-60 md:h-60 object-cover rounded-2xl shadow-2xl border-2 border-lime-400/40" />
       </div>
     </div>
 
     <!-- Chữ chạy -->
-    <div class="mt-5 bg-gradient-to-r from-lime-950 via-lime-800/60 to-lime-950 border border-lime-500/40 rounded-full py-2 px-4 overflow-hidden">
-      <div class="animate-marquee text-sm font-semibold text-lime-300">
-        ✦ DINO SHOP — Uy Tín - Nhanh Chóng - Chất lượng — Bấm vào Genshin Impact để xem danh sách sản phẩm ✦
+    <div class="mt-4 sm:mt-5 bg-gradient-to-r from-lime-950 via-lime-800/60 to-lime-950 border border-lime-500/40 rounded-full py-1.5 sm:py-2 px-3 sm:px-4 overflow-hidden">
+      <div class="animate-marquee text-xs sm:text-sm font-semibold text-lime-300">
+        ✦ DINO SHOP — Uy Tín - Nhanh Chóng - Chất lượng — Genshin Impact • Honkai: Star Rail • Wuthering Waves ✦
       </div>
     </div>
 
-    <!-- DANH MỤC -->
-    <section class="mt-9">
-      <div class="flex items-center justify-between gap-3 mb-5">
+    <!-- MỤC 1 (TRÊN): SHOP ACC -->
+    <section class="mt-7 sm:mt-9">
+      <div class="flex flex-wrap items-center justify-between gap-2 sm:gap-3 mb-4 sm:mb-5">
         <div class="flex items-center gap-2.5">
-          <span class="w-1.5 h-6 bg-lime-400 rounded-full"></span>
-          <h2 class="text-xl font-extrabold text-white">Danh Mục</h2>
+          <span class="w-1.5 h-5 sm:h-6 bg-lime-400 rounded-full"></span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-white">Shop Acc</h2>
         </div>
-        <span id="role-hint" class="text-xs text-slate-400 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-full"></span>
+        <span id="role-hint" class="text-[11px] sm:text-xs text-slate-400 bg-slate-900 border border-slate-800 px-3 py-1 rounded-full"></span>
       </div>
 
-      <div class="max-w-sm">
-        <div onclick="openRoll100Modal()"
-             class="bg-[#121a21] hover:bg-[#17232d] border-2 border-lime-400/70 hover:border-lime-400 rounded-2xl p-6 flex items-center justify-between gap-4 cursor-pointer transition group shadow-lg">
-          <div class="flex items-center gap-4">
-            <img src="images/logo.png" alt="Genshin Impact" class="w-14 h-14 rounded-xl object-cover border border-lime-400/50 group-hover:scale-105 transition" />
-            <div>
-              <p class="text-2xl font-black text-lime-400 neon-text tracking-wide">Genshin Impact</p>
-              <p class="text-xs text-lime-400 font-semibold mt-0.5">
-                Còn lại: <strong id="outer-acc-count" class="text-lime-300">0</strong> acc
-              </p>
-            </div>
-          </div>
-          <i class="fa-solid fa-chevron-right text-lime-400 text-lg group-hover:translate-x-1 transition"></i>
+      <div id="shop-acc-games-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4"></div>
+    </section>
+
+    <!-- MỤC 2 (DƯỚI): REROLL -->
+    <section class="mt-7 sm:mt-9">
+      <div class="flex items-center justify-between gap-2 sm:gap-3 mb-4 sm:mb-5">
+        <div class="flex items-center gap-2.5">
+          <span class="w-1.5 h-5 sm:h-6 bg-lime-400 rounded-full"></span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-white">Reroll</h2>
         </div>
       </div>
+
+      <div id="reroll-games-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4"></div>
     </section>
   </main>
 
-  <!-- MODAL BÊN TRONG 100 ROLL -->
-  <div id="roll100-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-4">
-    <div class="bg-[#111920] border border-lime-500/40 rounded-2xl max-w-5xl w-full p-5 sm:p-6 space-y-4 max-h-[92vh] flex flex-col">
+  <!-- MODAL BÊN TRONG DANH SÁCH SẢN PHẨM -->
+  <div id="roll100-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-2.5 sm:p-4">
+    <div class="bg-[#111920] border border-lime-500/40 rounded-2xl max-w-5xl w-full p-4 sm:p-6 space-y-3.5 sm:space-y-4 max-h-[92dvh] flex flex-col">
 
-      <div class="flex justify-between items-center border-b border-slate-800 pb-3">
-        <div class="flex items-center gap-2.5">
-          <span class="bg-lime-500 text-slate-950 text-xs font-black px-2.5 py-1 rounded-md">Genshin Impact</span>
-          <h3 class="text-lg sm:text-xl font-extrabold text-white">Danh Sách Sản Phẩm</h3>
+      <div class="flex justify-between items-start sm:items-center gap-2 border-b border-slate-800 pb-3">
+        <div class="flex items-center gap-2 flex-wrap min-w-0">
+          <img id="modal-game-logo" src="images/logogenshin.png" alt="Game logo" class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg object-cover border border-lime-400/50 shrink-0" />
+          <span id="modal-category-badge" class="bg-lime-500 text-slate-950 text-[11px] sm:text-xs font-black px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md">Shop Acc</span>
+          <span id="modal-game-badge" class="bg-sky-500/20 text-sky-300 border border-sky-500/40 text-[11px] sm:text-xs font-black px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md">Genshin Impact</span>
+          <h3 class="text-base sm:text-xl font-extrabold text-white">Danh Sách Sản Phẩm</h3>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button id="admin-add-btn" onclick="openProductForm()"
-            class="hidden bg-lime-500 hover:bg-lime-400 text-slate-950 font-extrabold text-xs px-3.5 py-2 rounded-xl transition cursor-pointer">
-            <i class="fa-solid fa-plus mr-1"></i> Thêm Sản Phẩm
+            class="hidden bg-lime-500 hover:bg-lime-400 text-slate-950 font-extrabold text-[11px] sm:text-xs px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl transition cursor-pointer">
+            <i class="fa-solid fa-plus mr-1"></i> Thêm SP
           </button>
           <button onclick="closeModal('roll100-modal')" class="text-slate-400 hover:text-white p-1 cursor-pointer">
-            <i class="fa-solid fa-xmark text-xl"></i>
+            <i class="fa-solid fa-xmark text-lg sm:text-xl"></i>
           </button>
         </div>
       </div>
 
-      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 overflow-y-auto pr-1 flex-1"></div>
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 overflow-y-auto pr-1 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- MODAL PHÓNG TO ẢNH SHOP ACC -->
+  <div id="image-lightbox-modal" onclick="handleLightboxBackdropClick(event)"
+    class="fixed inset-0 bg-black/90 backdrop-blur-md z-[70] hidden items-center justify-center p-3 sm:p-4">
+    <div class="bg-[#111920] border border-lime-400/50 rounded-2xl max-w-4xl w-full p-3.5 sm:p-5 space-y-3 shadow-2xl max-h-[92dvh] flex flex-col">
+      <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="lightbox-code" class="text-[11px] font-bold bg-lime-500/20 text-lime-400 px-2 py-0.5 rounded shrink-0">Mã số: 1</span>
+          <h4 id="lightbox-title" class="text-xs sm:text-base font-extrabold text-white truncate">Chi tiết hình ảnh</h4>
+        </div>
+        <button type="button" onclick="closeModal('image-lightbox-modal')"
+          class="text-slate-400 hover:text-white bg-slate-800/80 hover:bg-slate-700 w-8 h-8 rounded-lg flex items-center justify-center transition cursor-pointer shrink-0"
+          title="Đóng ảnh">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-2 flex items-center justify-center flex-1 overflow-auto">
+        <img id="lightbox-image" src="" alt="Ảnh phóng to" class="max-h-[72dvh] w-auto max-w-full rounded-lg object-contain" />
+      </div>
     </div>
   </div>
 
   <!-- MODAL THÊM / SỬA SẢN PHẨM -->
-  <div id="product-form-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[60] hidden items-center justify-center p-4">
-    <div class="bg-[#111920] border border-lime-500/50 rounded-2xl max-w-md w-full p-6 space-y-4">
+  <div id="product-form-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[60] hidden items-center justify-center p-3 sm:p-4">
+    <div class="bg-[#111920] border border-lime-500/50 rounded-2xl max-w-md w-full p-4 sm:p-6 space-y-3.5 sm:space-y-4 max-h-[92dvh] overflow-y-auto">
       <div class="flex justify-between items-center">
-        <h3 id="product-form-title" class="text-lg font-extrabold text-lime-400">Thêm Sản Phẩm</h3>
+        <div>
+          <h3 id="product-form-title" class="text-base sm:text-lg font-extrabold text-lime-400">Thêm Sản Phẩm</h3>
+          <div class="flex items-center gap-1.5 mt-1">
+            <span id="form-fixed-category" class="text-[11px] font-black bg-lime-500/20 text-lime-300 border border-lime-400/30 px-2 py-0.5 rounded">Reroll</span>
+            <span id="form-fixed-game" class="text-[11px] font-black bg-sky-500/20 text-sky-300 border border-sky-500/30 px-2 py-0.5 rounded">Genshin Impact</span>
+          </div>
+        </div>
         <button onclick="closeModal('product-form-modal')" class="text-slate-400 hover:text-white cursor-pointer">
           <i class="fa-solid fa-xmark text-xl"></i>
         </button>
       </div>
 
-      <form onsubmit="handleSaveProduct(event)" class="space-y-3.5">
-        <div class="grid grid-cols-2 gap-3">
+      <form onsubmit="handleSaveProduct(event)" class="space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="text-xs text-slate-400 block mb-1">Mã số acc</label>
             <input id="prod-code" type="text" required placeholder="VD: 10001"
-              class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-amber-300 font-bold focus:outline-none focus:border-lime-400" />
+              class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-amber-300 font-bold focus:outline-none focus:border-lime-400" />
           </div>
           <div>
             <label class="text-xs text-slate-400 block mb-1">Tên sản phẩm</label>
             <input id="prod-name" type="text" required placeholder="VD: Main nam"
-              class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-lime-400" />
+              class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-lime-400" />
           </div>
         </div>
 
         <div>
           <label class="text-xs text-slate-400 block mb-1">Giá bán (VNĐ)</label>
           <input id="prod-price" type="number" min="0" step="1000" required
-            class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-lime-400" />
+            class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-lime-400" />
         </div>
 
-        <div class="grid grid-cols-3 gap-2.5 pt-1">
+        <!-- MỤC CON DÀNH RIÊNG CHO REROLL -->
+        <div id="reroll-fields" class="hidden grid-cols-3 gap-2 pt-1">
           <div>
             <label class="text-[11px] text-amber-300 font-semibold flex items-center gap-1 mb-1">
-              <img src="images/primogem.jpg" class="w-4 h-4 object-contain rounded-full mix-blend-lighten" />
-              <span>Nguyên thạch</span>
+              <img src="images/primogem.jpg" class="w-4 h-4 object-contain rounded-full mix-blend-lighten shrink-0" />
+              <span class="truncate">Nguyên thạch</span>
             </label>
-            <input id="prod-primo" type="text" required placeholder="~16.000"
-              class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-xs sm:text-sm text-amber-300 font-bold focus:outline-none focus:border-amber-400" />
+            <input id="prod-primo" type="text" placeholder="~16.000"
+              class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2 py-2 text-xs sm:text-sm text-amber-300 font-bold focus:outline-none focus:border-amber-400" />
           </div>
           <div>
             <label class="text-[11px] text-pink-300 font-semibold flex items-center gap-1 mb-1">
-              <img src="images/pink-fate.jpg" class="w-4 h-4 object-contain rounded-full mix-blend-lighten" />
-              <span>Roll hồng</span>
+              <img src="images/pink-fate.jpg" class="w-4 h-4 object-contain rounded-full mix-blend-lighten shrink-0" />
+              <span class="truncate">Roll hồng</span>
             </label>
-            <input id="prod-pink" type="number" min="0" required
-              class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-xs sm:text-sm text-pink-300 font-bold focus:outline-none focus:border-pink-400" />
+            <input id="prod-pink" type="number" min="0"
+              class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2 py-2 text-xs sm:text-sm text-pink-300 font-bold focus:outline-none focus:border-pink-400" />
           </div>
           <div>
             <label class="text-[11px] text-sky-300 font-semibold flex items-center gap-1 mb-1">
-              <img src="images/blue-fate.jpg" class="w-4 h-4 object-contain rounded-full mix-blend-lighten" />
-              <span>Roll xanh</span>
+              <img src="images/blue-fate.jpg" class="w-4 h-4 object-contain rounded-full mix-blend-lighten shrink-0" />
+              <span class="truncate">Roll xanh</span>
             </label>
-            <input id="prod-blue" type="number" min="0" required
-              class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-xs sm:text-sm text-sky-300 font-bold focus:outline-none focus:border-sky-400" />
+            <input id="prod-blue" type="number" min="0"
+              class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2 py-2 text-xs sm:text-sm text-sky-300 font-bold focus:outline-none focus:border-sky-400" />
+          </div>
+        </div>
+
+        <!-- MỤC CON DÀNH RIÊNG CHO SHOP ACC -->
+        <div id="shop-acc-fields" class="border border-lime-500/25 bg-slate-950/60 rounded-xl p-3 space-y-3">
+          <p class="text-xs font-bold text-lime-400">
+            <i class="fa-solid fa-image mr-1"></i> Chi tiết Shop Acc (Ảnh, AR, Nhân vật, Vũ khí)
+          </p>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label class="text-[11px] text-slate-300 font-semibold">Ảnh acc</label>
+              <label class="bg-lime-500/20 hover:bg-lime-500/30 text-lime-300 border border-lime-400/40 text-[11px] font-bold px-2.5 py-1 rounded-lg cursor-pointer transition shrink-0">
+                <i class="fa-solid fa-upload mr-1"></i> Tải Ảnh
+                <input id="prod-image-file" type="file" accept="image/*" onchange="handleProductImageFile(event)" class="hidden" />
+              </label>
+            </div>
+            <input id="prod-image-url" type="text" oninput="onProductImageUrlInput()" placeholder="VD: images/logogenshin.png hoặc link ảnh"
+              class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-lime-400" />
+            <div class="flex items-center gap-3 bg-slate-900/90 border border-slate-800 rounded-xl p-2">
+              <img id="prod-image-preview" src="images/logogenshin.png" alt="Xem trước ảnh acc"
+                class="w-14 h-11 sm:w-16 sm:h-12 rounded-lg object-cover border border-lime-400/40 shrink-0" />
+              <span class="text-[11px] text-slate-400">Ảnh xem trước sẽ hiển thị trên thẻ acc của Shop Acc.</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="text-[11px] text-amber-300 font-semibold block mb-1">AR</label>
+              <input id="prod-ar" type="text" placeholder="VD: AR 55"
+                class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2 py-2 text-xs text-amber-300 font-bold focus:outline-none focus:border-lime-400" />
+            </div>
+            <div>
+              <label class="text-[11px] text-lime-300 font-semibold block mb-1">Số nhân vật</label>
+              <input id="prod-chars" type="text" placeholder="VD: 18"
+                class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2 py-2 text-xs text-lime-300 font-bold focus:outline-none focus:border-lime-400" />
+            </div>
+            <div>
+              <label class="text-[11px] text-sky-300 font-semibold block mb-1">Số vũ khí</label>
+              <input id="prod-weapons" type="text" placeholder="VD: 12"
+                class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2 py-2 text-xs text-sky-300 font-bold focus:outline-none focus:border-lime-400" />
+            </div>
+          </div>
+        </div>
+
+        <!-- THÔNG TIN TÀI KHOẢN ACC -->
+        <div class="border-t border-slate-800 pt-3 space-y-2.5">
+          <p class="text-xs font-bold text-lime-400"><i class="fa-solid fa-key mr-1"></i> Thông tin đăng nhập Acc</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="text-[11px] text-slate-400 block mb-1">Tài khoản (TK)</label>
+              <input id="prod-tk" type="text" required placeholder="Nhập tài khoản"
+                class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-lime-400" />
+            </div>
+            <div>
+              <label class="text-[11px] text-slate-400 block mb-1">Mật khẩu (MK)</label>
+              <input id="prod-mk" type="text" required placeholder="Nhập mật khẩu"
+                class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-lime-400" />
+            </div>
+            <div>
+              <label class="text-[11px] text-slate-400 block mb-1">UID</label>
+              <input id="prod-uid" type="text" required placeholder="VD: 800123456"
+                class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-amber-300 font-semibold focus:outline-none focus:border-lime-400" />
+            </div>
+            <div>
+              <label class="text-[11px] text-slate-400 block mb-1">Server</label>
+              <select id="prod-server"
+                class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-sky-300 font-semibold focus:outline-none focus:border-lime-400">
+                <option value="Asia">Asia</option>
+                <option value="SEA">SEA</option>
+                <option value="America">America</option>
+                <option value="Europe">Europe</option>
+                <option value="TW, HK, MO">TW, HK, MO</option>
+              </select>
+            </div>
           </div>
         </div>
 
         <div class="flex gap-2.5 pt-2">
-          <button type="button" onclick="closeModal('product-form-modal')" class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-2.5 rounded-xl transition cursor-pointer">
+          <button type="button" onclick="closeModal('product-form-modal')" class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-2.5 rounded-xl text-xs sm:text-sm transition cursor-pointer">
             Hủy
           </button>
-          <button type="submit" class="flex-1 bg-lime-500 hover:bg-lime-400 text-slate-950 font-extrabold py-2.5 rounded-xl transition cursor-pointer">
+          <button type="submit" class="flex-1 bg-lime-500 hover:bg-lime-400 text-slate-950 font-extrabold py-2.5 rounded-xl text-xs sm:text-sm transition cursor-pointer">
             Lưu Sản Phẩm
           </button>
         </div>
@@ -230,18 +338,79 @@
     </div>
   </div>
 
-  <!-- MODAL ĐĂNG NHẬP / ĐĂNG KÝ -->
-  <div id="auth-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="bg-[#111920] border border-lime-500/40 rounded-2xl max-w-md w-full p-6 space-y-5">
-      <div class="flex justify-between items-center">
-        <div class="flex items-center gap-2.5">
-          <img src="images/logo.png" alt="Dino" class="w-9 h-9 rounded-xl object-cover border border-lime-400/50" />
-          <div>
-            <h3 id="auth-modal-title" class="text-lg font-extrabold text-lime-400">Đăng Nhập</h3>
-            <p class="text-[11px] text-slate-400">Tài khoản Khách hoặc Admin (ShopDino / admin)</p>
+  <!-- MODAL XEM THÔNG TIN ACC -->
+  <div id="acc-detail-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[60] hidden items-center justify-center p-3 sm:p-4">
+    <div class="bg-[#111920] border border-lime-500/50 rounded-2xl max-w-md w-full p-4 sm:p-6 space-y-4 max-h-[92dvh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+        <div class="min-w-0">
+          <span id="detail-code" class="text-[11px] font-bold bg-lime-500/20 text-lime-400 px-2 py-0.5 rounded">Mã số: 1</span>
+          <h3 id="detail-name" class="text-base sm:text-lg font-extrabold text-white mt-1 truncate">Tên sản phẩm</h3>
+        </div>
+        <button onclick="closeModal('acc-detail-modal')" class="text-slate-400 hover:text-white p-1 cursor-pointer shrink-0">
+          <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+      </div>
+
+      <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 sm:p-4 space-y-3 text-sm">
+        <div class="flex items-center justify-between gap-2 border-b border-slate-800/80 pb-2">
+          <span class="text-slate-400 text-xs shrink-0">Tài khoản (TK):</span>
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="detail-tk" class="font-mono font-bold text-white truncate"></span>
+            <button onclick="copyText('detail-tk')" class="text-xs text-lime-400 hover:text-lime-300 cursor-pointer shrink-0" title="Copy TK">
+              <i class="fa-regular fa-copy"></i>
+            </button>
           </div>
         </div>
-        <button onclick="closeModal('auth-modal')" class="text-slate-400 hover:text-white cursor-pointer">
+
+        <div class="flex items-center justify-between gap-2 border-b border-slate-800/80 pb-2">
+          <span class="text-slate-400 text-xs shrink-0">Mật khẩu (MK):</span>
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="detail-mk" class="font-mono font-bold text-white truncate"></span>
+            <button onclick="copyText('detail-mk')" class="text-xs text-lime-400 hover:text-lime-300 cursor-pointer shrink-0" title="Copy MK">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 border-b border-slate-800/80 pb-2">
+          <span class="text-slate-400 text-xs shrink-0">UID:</span>
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="detail-uid" class="font-mono font-bold text-amber-300 truncate"></span>
+            <button onclick="copyText('detail-uid')" class="text-xs text-lime-400 hover:text-lime-300 cursor-pointer shrink-0" title="Copy UID">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-slate-400 text-xs shrink-0">Server:</span>
+          <span id="detail-server" class="font-bold text-sky-400 truncate"></span>
+        </div>
+      </div>
+
+      <div class="flex gap-2.5 pt-1">
+        <button onclick="closeModal('acc-detail-modal')" class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs py-2.5 rounded-xl transition cursor-pointer">
+          Đóng
+        </button>
+        <button id="detail-buy-btn" class="flex-1 bg-lime-500 hover:bg-lime-400 text-slate-950 font-extrabold text-xs py-2.5 rounded-xl transition cursor-pointer">
+          Mua Ngay
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ĐĂNG NHẬP / ĐĂNG KÝ -->
+  <div id="auth-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-4">
+    <div class="bg-[#111920] border border-lime-500/40 rounded-2xl max-w-md w-full p-4 sm:p-6 space-y-4 sm:space-y-5 max-h-[92dvh] overflow-y-auto">
+      <div class="flex justify-between items-center gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img src="images/logo.png" alt="Dino" class="w-9 h-9 rounded-xl object-cover border border-lime-400/50 shrink-0" />
+          <div class="min-w-0">
+            <h3 id="auth-modal-title" class="text-base sm:text-lg font-extrabold text-lime-400 truncate">Đăng Nhập</h3>
+            <p class="text-[11px] text-slate-400 truncate">Tài khoản Khách hoặc Admin (ShopDino / admin)</p>
+          </div>
+        </div>
+        <button onclick="closeModal('auth-modal')" class="text-slate-400 hover:text-white cursor-pointer shrink-0">
           <i class="fa-solid fa-xmark text-xl"></i>
         </button>
       </div>
@@ -314,10 +483,10 @@
   </div>
 
   <!-- MODAL NẠP TIỀN CHUYỂN KHOẢN NGÂN HÀNG -->
-  <div id="deposit-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-4">
-    <div class="bg-[#111920] border border-lime-500/40 rounded-2xl max-w-2xl w-full p-5 sm:p-6 space-y-4 max-h-[92vh] overflow-y-auto">
+  <div id="deposit-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-2.5 sm:p-4">
+    <div class="bg-[#111920] border border-lime-500/40 rounded-2xl max-w-2xl w-full p-4 sm:p-6 space-y-4 max-h-[92dvh] overflow-y-auto">
       <div class="flex justify-between items-center border-b border-slate-800 pb-3">
-        <h3 class="text-lg sm:text-xl font-extrabold text-lime-400">
+        <h3 class="text-base sm:text-xl font-extrabold text-lime-400">
           <i class="fa-solid fa-building-columns mr-2"></i> Nạp tiền qua chuyển khoản ngân hàng
         </h3>
         <button onclick="closeModal('deposit-modal')" class="text-slate-400 hover:text-white p-1 cursor-pointer">
@@ -359,7 +528,7 @@
 
             <div>
               <p class="text-[11px] text-slate-400">Số tài khoản</p>
-              <div class="flex items-center gap-2 mt-0.5">
+              <div class="flex items-center gap-2 mt-0.5 flex-wrap">
                 <span id="bank-account-number" class="text-sm font-black text-lime-400 tracking-wide">101882763366</span>
                 <button type="button" onclick="copyText('bank-account-number')" class="bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold px-2.5 py-1 rounded-md transition cursor-pointer">
                   <i class="fa-regular fa-copy mr-1"></i> Copy
@@ -371,8 +540,8 @@
               <p class="text-[11px] text-slate-400">Nội dung chuyển khoản</p>
               <div class="flex items-center gap-2 mt-1">
                 <input id="bank-memo-text" type="text" readonly
-                  class="flex-1 bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs font-extrabold text-amber-300 focus:outline-none" />
-                <button type="button" onclick="copyMemo()" class="bg-slate-800 hover:bg-slate-700 text-lime-400 border border-slate-600 px-2.5 py-1.5 rounded-lg text-xs transition cursor-pointer" title="Copy nội dung">
+                  class="flex-1 min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs font-extrabold text-amber-300 focus:outline-none" />
+                <button type="button" onclick="copyMemo()" class="bg-slate-800 hover:bg-slate-700 text-lime-400 border border-slate-600 px-2.5 py-1.5 rounded-lg text-xs transition cursor-pointer shrink-0" title="Copy nội dung">
                   <i class="fa-regular fa-copy"></i>
                 </button>
               </div>
@@ -384,7 +553,7 @@
 
           <div class="sm:col-span-5 flex flex-col items-center justify-center bg-slate-950/60 border border-slate-800/80 rounded-xl p-2">
             <img id="vietqr-image" src="images/qr-dino.jpg" alt="Mã QR chuyển khoản"
-              class="w-full max-w-[240px] sm:max-w-none h-56 sm:h-60 object-cover rounded-xl" />
+              class="w-44 h-44 sm:w-full sm:max-w-[220px] sm:h-52 object-contain rounded-xl" />
             <p class="text-[11px] text-slate-400 mt-2">Quét mã QR để chuyển tiền</p>
           </div>
         </div>
@@ -412,10 +581,10 @@
   </div>
 
   <!-- MODAL LỊCH SỬ MUA -->
-  <div id="history-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="bg-[#111920] border border-lime-500/40 rounded-2xl max-w-lg w-full p-6 space-y-4 max-h-[85vh] flex flex-col">
+  <div id="history-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-4">
+    <div class="bg-[#111920] border border-lime-500/40 rounded-2xl max-w-lg w-full p-4 sm:p-6 space-y-4 max-h-[88dvh] flex flex-col">
       <div class="flex justify-between items-center">
-        <h3 class="text-lg font-bold text-lime-400"><i class="fa-solid fa-clock-rotate-left mr-1.5"></i> Lịch Sử Mua</h3>
+        <h3 class="text-base sm:text-lg font-bold text-lime-400"><i class="fa-solid fa-clock-rotate-left mr-1.5"></i> Lịch Sử Mua</h3>
         <button onclick="closeModal('history-modal')" class="text-slate-400 hover:text-white cursor-pointer">
           <i class="fa-solid fa-xmark text-xl"></i>
         </button>
