@@ -35,6 +35,46 @@
       will-change: transform;
       animation: marquee 18s linear infinite;
     }
+    /* Mascot Dino nhún lơ lửng mượt bằng GPU */
+    @keyframes dinoFloat {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      50% { transform: translate3d(0, -7px, 0) rotate(1.2deg); }
+    }
+    .dino-mascot-anim {
+      will-change: transform;
+      animation: dinoFloat 3.4s ease-in-out infinite;
+    }
+    /* Vệt sáng lướt nhẹ qua nút Nạp Tiền */
+    @keyframes btnShimmer {
+      0% { transform: translate3d(-140%, 0, 0) skewX(-20deg); }
+      45%, 100% { transform: translate3d(260%, 0, 0) skewX(-20deg); }
+    }
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shimmer::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      pointer-events: none;
+      animation: btnShimmer 3.2s ease-in-out infinite;
+    }
+    /* Nhãn HOT/NEW nhịp nhẹ */
+    @keyframes badgePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    .badge-hot-anim {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      animation: badgePulse 1.8s ease-in-out infinite;
+    }
     #dino-glitter-canvas {
       position: fixed;
       inset: 0;
@@ -68,7 +108,7 @@
           <span id="order-count" class="bg-lime-500/20 text-lime-400 text-[11px] sm:text-xs px-1.5 py-0.5 rounded-md font-bold">0</span>
         </button>
 
-        <button onclick="openDepositModal()" class="flex items-center gap-1 bg-lime-500 hover:bg-lime-400 text-slate-950 font-bold text-xs sm:text-sm px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl transition cursor-pointer">
+        <button onclick="openDepositModal()" class="btn-shimmer flex items-center gap-1 bg-lime-500 hover:bg-lime-400 text-slate-950 font-bold text-xs sm:text-sm px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl transition cursor-pointer">
           <i class="fa-solid fa-wallet"></i>
           <span>Nạp Tiền</span>
         </button>
@@ -83,27 +123,22 @@
     <!-- Banner -->
     <div class="relative rounded-2xl overflow-hidden neon-border bg-gradient-to-r from-[#0e1f14] via-[#132e1c] to-[#0a1410] p-4 sm:p-6 md:p-9 flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6">
       <div class="z-10 w-full md:max-w-xl space-y-2.5 sm:space-y-3.5 text-center md:text-left">
-        <span class="inline-block bg-lime-500/20 text-lime-400 border border-lime-400/40 text-[11px] sm:text-xs font-bold px-3 py-1 rounded-full">
-          ⚡ DINO SHOP
+        <span class="inline-flex items-center gap-1.5 bg-lime-500/20 text-lime-400 border border-lime-400/40 text-[11px] sm:text-xs font-bold px-3 py-1 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-lime-400 animate-ping"></span>
+          DINO SHOP
         </span>
         <h1 class="text-2xl sm:text-4xl md:text-5xl font-black text-white leading-tight">
           DINO <span class="text-lime-400 neon-text">SHOP</span>
         </h1>
         <p class="text-slate-300 text-xs sm:text-sm md:text-base">
-          Chọn tựa game dưới mục <strong class="text-lime-400">Shop Acc</strong> hoặc <strong class="text-lime-400">Reroll</strong> bên dưới để xem danh sách sản phẩm và chỉnh sửa.
+          <strong class="text-lime-400">Kho Acc</strong> & <strong class="text-lime-400">Reroll</strong> chính chủ, giao dịch nhanh gọn. Chọn game bên dưới để xem danh sách acc có sẵn.
         </p>
-        <div class="flex flex-wrap justify-center md:justify-start gap-2.5 sm:gap-3 pt-1">
-          <button onclick="openGameModal('Shop Acc', 'Genshin Impact')" class="bg-lime-500 hover:bg-lime-400 text-slate-950 font-extrabold text-xs sm:text-sm px-4 sm:px-6 py-2 sm:py-2.5 rounded-xl transition cursor-pointer">
-            Shop Acc
-          </button>
-          <button onclick="openDepositModal()" class="bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs sm:text-sm px-4 sm:px-6 py-2 sm:py-2.5 rounded-xl border border-slate-600 transition cursor-pointer">
-            Nạp Tiền Vào Ví
-          </button>
-        </div>
       </div>
 
-      <div class="z-10 shrink-0">
-        <img src="images/logo.png" alt="Dino Mascot" class="w-36 h-36 sm:w-52 sm:h-52 md:w-60 md:h-60 object-cover rounded-2xl shadow-2xl border-2 border-lime-400/40" />
+      <!-- Mascot Dino có chuyển động nhún nhẹ + ánh sáng viền -->
+      <div class="z-10 shrink-0 relative">
+        <div class="absolute -inset-2 rounded-3xl bg-lime-400/15 blur-xl pointer-events-none"></div>
+        <img src="images/logo.png" alt="Dino Mascot" class="dino-mascot-anim relative w-36 h-36 sm:w-52 sm:h-52 md:w-60 md:h-60 object-cover rounded-2xl shadow-2xl border-2 border-lime-400/50" />
       </div>
     </div>
 
@@ -166,7 +201,7 @@
     </div>
   </div>
 
-  <!-- MODAL PHÓNG TO ẢNH SHOP ACC -->
+  <!-- MODAL PHÓNG TO ẢNH SHOP ACC (HỖ TRỢ NHIỀU ẢNH) -->
   <div id="image-lightbox-modal" onclick="handleLightboxBackdropClick(event)"
     class="fixed inset-0 bg-black/90 z-[70] hidden items-center justify-center p-3 sm:p-4">
     <div class="bg-[#111920] border border-lime-400/50 rounded-2xl max-w-4xl w-full p-3.5 sm:p-5 space-y-3 shadow-2xl max-h-[92dvh] flex flex-col">
@@ -182,8 +217,24 @@
         </button>
       </div>
 
-      <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-2 flex items-center justify-center flex-1 overflow-auto">
+      <div class="relative bg-slate-950/90 border border-slate-800 rounded-xl p-2 flex items-center justify-center flex-1 overflow-auto min-h-[240px]">
+        <button id="lightbox-prev-btn" type="button" onclick="stepLightboxImage(-1)"
+          class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 bg-slate-900/90 hover:bg-lime-500 text-lime-300 hover:text-slate-950 border border-lime-400/40 w-9 h-9 rounded-full items-center justify-center transition cursor-pointer z-10"
+          title="Ảnh trước (Mũi tên trái)">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
         <img id="lightbox-image" src="" alt="Ảnh phóng to" class="max-h-[72dvh] w-auto max-w-full rounded-lg object-contain" />
+
+        <button id="lightbox-next-btn" type="button" onclick="stepLightboxImage(1)"
+          class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 bg-slate-900/90 hover:bg-lime-500 text-lime-300 hover:text-slate-950 border border-lime-400/40 w-9 h-9 rounded-full items-center justify-center transition cursor-pointer z-10"
+          title="Ảnh sau (Mũi tên phải)">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <span id="lightbox-counter" class="hidden absolute bottom-2.5 left-1/2 -translate-x-1/2 bg-black/80 text-lime-300 border border-lime-400/40 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+          1 / 1
+        </span>
       </div>
     </div>
   </div>
@@ -260,19 +311,19 @@
 
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <label class="text-[11px] text-slate-300 font-semibold">Ảnh acc</label>
+              <label class="text-[11px] text-slate-300 font-semibold">Ảnh acc (chọn được nhiều ảnh)</label>
               <label class="bg-lime-500/20 hover:bg-lime-500/30 text-lime-300 border border-lime-400/40 text-[11px] font-bold px-2.5 py-1 rounded-lg cursor-pointer transition shrink-0">
-                <i class="fa-solid fa-upload mr-1"></i> Tải Ảnh
-                <input id="prod-image-file" type="file" accept="image/*" onchange="handleProductImageFile(event)" class="hidden" />
+                <i class="fa-solid fa-upload mr-1"></i> Tải Nhiều Ảnh
+                <input id="prod-image-file" type="file" accept="image/*" multiple onchange="handleProductImageFile(event)" class="hidden" />
               </label>
             </div>
-            <input id="prod-image-url" type="text" oninput="onProductImageUrlInput()" placeholder="VD: images/logogenshin.png hoặc link ảnh"
+
+            <input id="prod-image-url" type="text" oninput="onProductImageUrlInput()"
+              placeholder="Link ảnh (cách nhau dấu phẩy) hoặc tải ảnh từ máy"
               class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-lime-400" />
-            <div class="flex items-center gap-3 bg-slate-900/90 border border-slate-800 rounded-xl p-2">
-              <img id="prod-image-preview" src="images/logogenshin.png" alt="Xem trước ảnh acc"
-                class="w-14 h-11 sm:w-16 sm:h-12 rounded-lg object-cover border border-lime-400/40 shrink-0" />
-              <span class="text-[11px] text-slate-400">Ảnh xem trước sẽ hiển thị trên thẻ acc của Shop Acc.</span>
-            </div>
+
+            <div id="prod-images-gallery" class="grid grid-cols-3 sm:grid-cols-4 gap-2 bg-slate-900/90 border border-slate-800 rounded-xl p-2"></div>
+            <p class="text-[11px] text-slate-400">Bấm vào một ảnh để đặt làm ảnh chính trên thẻ acc, hoặc bấm dấu X để xóa bớt ảnh.</p>
           </div>
 
           <div class="grid grid-cols-3 gap-2">
@@ -339,7 +390,7 @@
     </div>
   </div>
 
-  <!-- MODAL XEM THÔNG TIN ACC -->
+  <!-- MODAL XEM THÔNG TIN ACC (CHỈ ADMIN) -->
   <div id="acc-detail-modal" class="fixed inset-0 bg-black/80 z-[60] hidden items-center justify-center p-3 sm:p-4">
     <div class="bg-[#111920] border border-lime-500/50 rounded-2xl max-w-md w-full p-4 sm:p-6 space-y-4 max-h-[92dvh] overflow-y-auto">
       <div class="flex justify-between items-center border-b border-slate-800 pb-3">
